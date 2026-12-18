@@ -32,11 +32,41 @@ func TestIsStdioAppServer(t *testing.T) {
 		{[]string{"-c", "x=1", "app-server", "-h"}, false},
 		{[]string{"-c", "features.code_mode_host=true", "app-server", "--analytics-default-enabled",
 			"--print-startup-config", "--startup-client-info", `{"name":"codex_desktop"}`}, false},
+		{[]string{"-c", "features.code_mode_host=true", "app-server", "--analytics-default-enabled",
+			"--startup-oauth", "--startup-client-info", `{"name":"codex_desktop"}`}, false},
 		{nil, false},
 	}
 	for _, c := range cases {
 		if got := isStdioAppServer(c.args); got != c.want {
 			t.Errorf("isStdioAppServer(%q) = %v, want %v", c.args, got, c.want)
+		}
+	}
+}
+
+func TestIsTUI(t *testing.T) {
+	cases := []struct {
+		args []string
+		want bool
+	}{
+		{nil, true},
+		{[]string{"--dangerously-bypass-approvals-and-sandbox"}, true},
+		{[]string{"fix the build"}, true},
+		{[]string{"-m", "gpt-5.5", "-c", "x=1", "resume", "--last"}, true},
+		{[]string{"fork", "--last"}, true},
+		{[]string{"agents"}, true},
+		{[]string{"-i", "a.png", "describe"}, true},
+		{[]string{"--", "exec"}, true},
+		{[]string{"exec", "-m", "gpt-5.5", "-"}, false},
+		{[]string{"-c", "model_reasoning_effort=\"high\"", "exec", "--skip-git-repo-check"}, false},
+		{[]string{"e", "hi"}, false},
+		{[]string{"login", "status"}, false},
+		{[]string{"mcp", "list"}, false},
+		{[]string{"--version"}, false},
+		{[]string{"-m", "x", "--help"}, false},
+	}
+	for _, c := range cases {
+		if got := isTUI(c.args); got != c.want {
+			t.Errorf("isTUI(%q) = %v, want %v", c.args, got, c.want)
 		}
 	}
 }

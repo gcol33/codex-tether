@@ -183,8 +183,15 @@ For PowerShell, in the file that `$PROFILE` names:
 function codex { codex-tether tui @args }
 ```
 
+Only calls that open the TUI attach (a new session, `resume`, `fork`,
+`agents`); `codex exec`, `codex login`, `codex mcp` and the other subcommands
+run the real CLI unchanged. Recent Codex releases connect a plain `codex` TUI
+to their own background daemon, which the desktop app does not use, so a
+session started without the alias is not live in the app.
+
 With `CODEX_TETHER_DISABLE` set to `1`, `codex-tether tui` runs Codex locally
-even while the app is running.
+even while the app is running. `CODEX_TETHER_REAL_CLI` names the CLI used for
+local runs, for example a separately installed `codex` that the alias hides.
 
 ### Other commands
 

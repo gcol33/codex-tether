@@ -136,10 +136,11 @@ var valueFlags = map[string]bool{
 	"-a": true, "--ask-for-approval": true,
 }
 
-// infoFlags print something and exit instead of starting a server.
+// infoFlags print something and exit, or serve a one-shot startup exchange
+// over stdio, instead of starting a server that could be shared.
 var infoFlags = map[string]bool{
 	"-h": true, "--help": true, "-V": true, "--version": true,
-	"--print-startup-config": true,
+	"--print-startup-config": true, "--startup-oauth": true,
 }
 
 // isStdioAppServer reports whether args launch the plain stdio app-server:
